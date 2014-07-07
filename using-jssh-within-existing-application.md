@@ -52,7 +52,6 @@ class LogWatcherController {
 		String userCommand="cd $path;\ntail -f $logFile"
 		connectSsh.setHost(hostname)
 		connectSsh.setUsercommand(userCommand)
-		session.referrer=request.getHeader('referer')
 		def asyncProcess = new Thread({	connectSsh.ssh(jsshConfig)  } as Runnable )
 		asyncProcess.start()
 		def input=connectSsh.output
