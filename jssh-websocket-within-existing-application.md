@@ -2,6 +2,8 @@ This is very much related to previous wiki page which explained how to get this 
 
 To the same with sockets this is something you could attempt:
 
+Now includes new config as of 0.8+ (in top tailLog)
+
 Controller action:
 ```groovy
 
@@ -9,9 +11,11 @@ Controller action:
 		String userCommand="tail -f ${path}/${logFile}"
 		String divId=params.divId ?: 'Basic'
 		def wshostname=grailsApplication.config.jssh.wshostname ?: 'localhost:8080'
-		
-		render (view: 'tailLog' , model: [divId:divId, hostname:hostname,userCommand:userCommand,wshostname:wshostname])
+		def hideConsoleMenu=grailsApplication.config.jssh.hideConsoleMenu
+		def hideSendBlock=grailsApplication.config.jssh.hideSendBlock
+		render (view: 'tailLog' , model: [hideConsoleMenu:hideConsoleMenu,hideSendBlock:hideSendBlock,divId:divId, hostname:hostname,userCommand:userCommand,wshostname:wshostname])
 	}
+	
 ```
 
 
