@@ -11,10 +11,19 @@ Controller action:
 		String userCommand="tail -f ${path}/${logFile}"
 		String divId=params.divId ?: 'Basic'
 		def wshostname=grailsApplication.config.jssh.wshostname ?: 'localhost:8080'
-		def hideConsoleMenu=grailsApplication.config.jssh.hideConsoleMenu
-		def hideSendBlock=grailsApplication.config.jssh.hideSendBlock
-		render (view: 'tailLog' , model: [hideConsoleMenu:hideConsoleMenu,hideSendBlock:hideSendBlock,divId:divId, hostname:hostname,userCommand:userCommand,wshostname:wshostname])
-	}
+		def hideConsoleMenu='NO'
+		def hideSendBlock='YES'
+		def hideSessionCtrl='YES'
+		def hideWhatsRunning=grailsApplication.config.jssh.hideWhatsRunning ?: 'NO'
+		def hideDiscoButton=grailsApplication.config.jssh.hideDiscoButton ?: 'NO'
+		def hidePauseControl=grailsApplication.config.jssh.hidePauseControl ?: 'NO'
+		//def hideWhatsRunning=grailsApplication.config.jssh.hideWhatsRunning
+		//def hideDiscoButton=grailsApplication.config.jssh.hideDiscoButton
+		//def hidePauseControl=grailsApplication.config.jssh.hidePauseControl
+		//def hideSessionCtrl=grailsApplication.config.jssh.hideSessionCtrl
+		def hideNewShellButton=grailsApplication.config.jssh.hideNewShellButton
+		render (view: 'tailLog' , model: [hideNewShellButton:hideNewShellButton,hideWhatsRunning:hideWhatsRunning,hideDiscoButton:hideDiscoButton,hidePauseControl:hidePauseControl,hideSessionCtrl:hideSessionCtrl,hideConsoleMenu:hideConsoleMenu,hideSendBlock:hideSendBlock,divId:divId, hostname:hostname,userCommand:userCommand,wshostname:wshostname])
+
 	
 ```
 
@@ -30,7 +39,7 @@ now a gsp for this action
 		<title><g:message code="default.list.label" args="[entityName]" /></title>
 	</head>
 	<body>
-		<g:render plugin="jssh" template="/connectSsh/socketprocess" model="${[divId:divId,  username:null,port:null,password:null,hostname:hostname,userCommand:userCommand,wshostname:wshostname]}"/>		
+		<g:render plugin="jssh" template="/connectSsh/socketprocess" model="${[hideNewShellButton:hideNewShellButton,hideWhatsRunning:hideWhatsRunning,hideDiscoButton:hideDiscoButton,hidePauseControl:hidePauseControl,hideSessionCtrl:hideSessionCtrl,hideConsoleMenu:hideConsoleMenu,hideSendBlock:hideSendBlock,divId:divId,  username:null,port:null,password:null,hostname:hostname,userCommand:userCommand,wshostname:wshostname]}"/>		
 	</body>
 </html>
 
