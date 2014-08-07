@@ -1,4 +1,67 @@
 
+custom ssh call
+```groovy
+def ssh() { 
+		render template: 'ssh'
+	}
+```
+Template for above controller call _ssh.gsp:
+```gsp
+<link rel="stylesheet" href="${resource(dir: 'css', file: 'jssh.css')}" type="text/css">
+<div class="container">
+
+
+<div class="btn btn-block"><h5>SSH Connect</h5></div>
+	<div  class="form-group form-condensed">
+	
+	<g:form method="post" action="socketprocess">
+
+
+			<div style="clear:both;"></div>
+			<div class="authList" id="authList" style="display: black;">	
+			<div class='row'>
+				<div class='col-sm-4'>
+				<div class='form-group'>
+	 				<label for="username">SSH Username:</label>
+					<g:textField name="username" required="required" placeholder="Username?" class="form-control form-fixer"/>
+				</div>
+				</div>
+		
+				<div class='col-sm-4'>
+				<div class='form-group'>
+					<label for="password">SSH Password:</label>
+	 				<g:passwordField name="password" required="required" placeholder="password?" class="form-control form-fixer"/>
+				</div>
+				</div>
+		
+				<div class='col-sm-4'>
+				<div class='form-group'>
+					<label for="hostname">SSH Hostname:</label>
+					<g:textField name="hostname" placeholder="hostname?" class="form-control form-fixer"/>
+				</div>
+				</div>
+			</div></div>
+		
+		
+		<div class='row'>
+			<div class='col-sm-12'>
+    		<div class='form-group'>
+				<label for="execcommand">Execute Command:</label>
+				<textarea name="command" id="console" placeholder="Line separated commands to execute"></textarea>
+			</div>
+			</div>
+		</div>	
+	
+		<div class='row'>
+			<div class='col-sm-12'>
+				<g:actionSubmit class="btn btn-primary" value="connect"/>
+			</div>
+		</div>	
+	</g:form>
+	</div>
+</div>
+
+```
 Controller custom socketprocess call:
 
 ```groovy	
