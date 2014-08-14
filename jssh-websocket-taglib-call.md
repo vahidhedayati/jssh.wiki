@@ -1,10 +1,16 @@
-
 custom ssh call
 ```groovy
 def ssh() { 
 		render template: 'ssh'
 	}
 ```
+
+
+For assets based sites replace the link rel link below to, yoy may to have also pull it in local css folder...
+```
+<asset:stylesheet href="jssh.css" />
+```
+
 Template for above controller call _ssh.gsp:
 ```gsp
 <link rel="stylesheet" href="${resource(dir: 'css', file: 'jssh.css')}" type="text/css">
@@ -65,18 +71,29 @@ Template for above controller call _ssh.gsp:
 Controller custom socketprocess call:
 
 ```groovy	
-	def socketprocess(String command,String hostname,String username,String password) {
-        String divId=params.divId ?: 'Basic'
-        def wshostname=grailsApplication.config.jssh.wshostname ?: 'localhost:8080'
-        def hideConsoleMenu=grailsApplication.config.jssh.hideConsoleMenu
-        def hideSendBlock=grailsApplication.config.jssh.hideSendBlock	
+	def procsock() {
+
+		
+		String username=params.username
+		String password=params.password
+		String hostname=params.hostname
+		String userCommand=params.userCommand
+	  String divId=params.divId ?: 'Basic'
+		def wshostname=grailsApplication.config.jssh.wshostname ?: 'localhost:8080'
+		def hideConsoleMenu=grailsApplication.config.jssh.hideConsoleMenu
+		//def hideSendBlock=grailsApplication.config.jssh.hideSendBlock
+		def hideSendBlock="NO"
 		def hideWhatsRunning=grailsApplication.config.jssh.hideWhatsRunning
 		def hideDiscoButton=grailsApplication.config.jssh.hideDiscoButton
 		def hidePauseControl=grailsApplication.config.jssh.hidePauseControl
 		def hideSessionCtrl=grailsApplication.config.jssh.hideSessionCtrl
-		def hideNewShellButton=grailsApplication.config.jssh.hideNewShellButton
-        render (view: 'socketprocess' , model: [hideNewShellButton:hideNewShellButton,hideWhatsRunning:hideWhatsRunning,hideDiscoButton:hideDiscoButton, hidePauseControl:hidePauseControl, hideSessionCtrl:hideSessionCtrl, hideConsoleMenu:hideConsoleMenu,hideSendBlock:hideSendBlock,divId:divId, hostname:hostname,userCommand:command,wshostname:wshostname,username:username,password:password])
-    }
+		//def hideNewShellButton=grailsApplication.config.jssh.hideNewShellButton
+		
+		def hideNewShellButton="NO"
+		
+		[hideNewShellButton:hideNewShellButton,hideWhatsRunning:hideWhatsRunning,hideDiscoButton:hideDiscoButton, hidePauseControl:hidePauseControl, hideSessionCtrl:hideSessionCtrl, hideConsoleMenu:hideConsoleMenu,hideSendBlock:hideSendBlock,divId:divId, hostname:hostname,userCommand:userCommand,wshostname:wshostname,username:username,password:password]
+		
+	}
 ```
 
 
