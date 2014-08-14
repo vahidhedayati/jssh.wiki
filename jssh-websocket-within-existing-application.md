@@ -23,7 +23,7 @@ Controller action:
 		//def hideSessionCtrl=grailsApplication.config.jssh.hideSessionCtrl
 		def hideNewShellButton=grailsApplication.config.jssh.hideNewShellButton
 		render (view: 'tailLog' , model: [hideNewShellButton:hideNewShellButton,hideWhatsRunning:hideWhatsRunning,hideDiscoButton:hideDiscoButton,hidePauseControl:hidePauseControl,hideSessionCtrl:hideSessionCtrl,hideConsoleMenu:hideConsoleMenu,hideSendBlock:hideSendBlock,divId:divId, hostname:hostname,userCommand:userCommand,wshostname:wshostname])
-
+	}
 	
 ```
 
@@ -39,7 +39,7 @@ now a gsp for this action
 		<title><g:message code="default.list.label" args="[entityName]" /></title>
 	</head>
 	<body>
-		<g:render plugin="jssh" template="/connectSsh/socketprocess" model="${[hideNewShellButton:hideNewShellButton,hideWhatsRunning:hideWhatsRunning,hideDiscoButton:hideDiscoButton,hidePauseControl:hidePauseControl,hideSessionCtrl:hideSessionCtrl,hideConsoleMenu:hideConsoleMenu,hideSendBlock:hideSendBlock,divId:divId,  username:null,port:null,password:null,hostname:hostname,userCommand:userCommand,wshostname:wshostname]}"/>		
+		<g:render plugin="jssh" template="/connectSsh/socketprocess" model="${[hideNewShellButton:hideNewShellButton,hideWhatsRunning:hideWhatsRunning,hideDiscoButton:hideDiscoButton,hidePauseControl:hidePauseControl,hideSessionCtrl:hideSessionCtrl,hideConsoleMenu:hideConsoleMenu,hideSendBlock:hideSendBlock,divId:divId,  username:null,port:null,password:null,hostname:hostname,userCommand:userCommand,wshostname:wshostname]}"/>				
 	</body>
 </html>
 
