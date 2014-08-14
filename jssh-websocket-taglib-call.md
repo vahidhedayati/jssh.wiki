@@ -1,3 +1,9 @@
+This is an example of a rewrite of plugin method to do exactly what I want it to do, in this case. It shows the same sort of form page (customizable). Upon submit grails checks to see if username and password was provided.. If so it will call the tag lib to process the request.
+
+So in effect this now requires the end user to actually authenticate with their details and will not fall back to the default key file which equates to automation login. So in short this way we ensure the user is the real user attempting to open a shell via the web interface to a given Linux hostname.
+
+Suggestion would be to use https urls for these sort of calls... since username/password is being transmitted. 
+
 custom ssh call
 ```groovy
 def ssh() { 
