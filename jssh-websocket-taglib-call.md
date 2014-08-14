@@ -6,7 +6,7 @@ def ssh() {
 ```
 
 
-For assets based sites replace the link rel link below to, yoy may to have also pull it in local css folder...
+For assets based sites replace the link rel link below to, you may to have also pull it in local css folder...
 ```
 <asset:stylesheet href="jssh.css" />
 ```
