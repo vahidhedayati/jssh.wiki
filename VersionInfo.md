@@ -1,4 +1,7 @@
 ```
+0.28-SNAPSHOT2 :        Had stripped off important \n from usercommand - initial command was not being 
+triggered. further lockdown around pingpong.
+
 0.28-SNAPSHOT1 : 	Added bash color parsing functionality - since html is converted to actual html 
 					- elements stripped for now
 					Moved pingPong out of process to each async block - trying to stop errors produced 
