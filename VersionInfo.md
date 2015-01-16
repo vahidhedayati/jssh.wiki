@@ -1,5 +1,9 @@
 ```
-0.28-SNAPSHOT4 :     Test on chrome : The new code block was not working in chrome - reverted back to pre block. The ping/pong was still causing disconnections. Added new functionality to ping/pong. If frontend sets pingMessage="ping" the backend will send this to front end - which frontend picks up and sends back a PONG. The rate at which the next ping comes in is still defined by your defined values. This now ensures both parties are sending an invisible message to each other.
+0.28-SNAPSHOT4 :     Test on chrome : The new code block was not working in chrome - reverted back to pre 
+block. The ping/pong was still causing disconnections. Added new functionality to ping/pong.
+ If frontend sets pingMessage="ping" the backend will send this to front end - which frontend 
+picks up and sends back a PONG. The rate at which the next ping comes in is still defined by your 
+defined values. This now ensures both parties are sending an invisible message to each other.
 
 
 0.28-SNAPSHOT3 :     Simply put as a bad day - forgot to add usersession to one of the update functions
