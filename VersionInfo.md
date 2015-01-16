@@ -1,4 +1,6 @@
 ```
+0.28-SNAPSHOT3 :     Simply put as a bad day - forgot to add usersession to one of the update functions
+
 0.28-SNAPSHOT2 :        Had stripped off important \n from usercommand - initial command was not being 
 triggered. further lockdown around pingpong.
 
