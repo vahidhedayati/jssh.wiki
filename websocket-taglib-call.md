@@ -10,6 +10,11 @@ divId="logs2"
 />
 ```
 
+If a preset value is your command you may need to do this:
+```
+userCommand="${script1.encodeAsJavaScript()}"
+```
+
 Complete call allowing you to customise all override values per call or if not defined according to your config.groovy values:
 ```gsp
 <jssh:socketconnect hostname="localhost" username="myuser" 
@@ -25,3 +30,4 @@ hideDiscoButton="NO"
 hidePauseControl="NO"
 />
 ```
+
