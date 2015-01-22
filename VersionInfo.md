@@ -1,21 +1,26 @@
 ```
-0.29 :     Entire new ssh connection method involving Client/Server websocket connection model. Dumb front end websocket connection that just received messages. Backend Websocket does the SSH connection and sends executable commands from frontend directly to ssh and sends results back to frontend.
+0.29 :     Entire new ssh connection method involving Client/Server websocket connection model.
+           Dumb front end websocket connection that just received messages. Backend Websocket does
+           the SSH connection and sends executable commands from frontend directly to ssh and sends 
+           results back to frontend.
 
-Ping/pong process changes on older websocket method - to send a ping from ssh connection to webpage and webpage sockets then responds with pong. There is a delay according to what you set with repeat of this so long as session is left open. 
+           Ping/pong process changes on older websocket method - to send a ping from ssh connection 
+           to webpage and webpage sockets then responds with pong. There is a delay according to what
+           you set with repeat of this so long as session is left open. 
  
 0.28-SNAPSHOT3 :     Simply put as a bad day - forgot to add usersession to one of the update functions
 
-0.28-SNAPSHOT2 :        Had stripped off important \n from usercommand - initial command was not being 
-triggered. further lockdown around pingpong.
+0.28-SNAPSHOT2 :    Had stripped off important \n from usercommand - initial command was not being 
+                    triggered. further lockdown around pingpong.
 
-0.28-SNAPSHOT1 : 	Added bash color parsing functionality - since html is converted to actual html 
-					- elements stripped for now
-					Moved pingPong out of process to each async block - trying to stop errors produced 
-					since adding new feature
-					Added jssh.security="enabled" as a Config.groovy option which then adds hardening around new sessions 
-					+ front end buttons functions if allowed or not
+0.28-SNAPSHOT1 :    Added bash color parsing functionality - since html is converted to actual html 
+		    - elements stripped for now. Moved pingPong out of process to each async block -
+                    trying to stop errors produced. since adding new feature
+			Added jssh.security="enabled" 
+                     as a Config.groovy option which then adds hardening around new sessions 
+		     + front end buttons functions if allowed or not
  
-0.28 :	Enabled backend pingpong, this will come in handy if you have a special network
+0.28 :	        Enabled backend pingpong, this will come in handy if you have a special network
 	 	circumstances where by you are using this plugin for example to tail -f a log 
 	 	file and if after a set time nothing is returned from backend - up till this 
 	 	release on my current work network connections were dropped.
