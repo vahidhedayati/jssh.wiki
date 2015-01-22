@@ -183,7 +183,13 @@ jssh.hideSendBlock="YES"
 jssh.hidePauseControl="NO"
 jssh.hideWhatsRunning="NO"
 jssh.hideDiscoButton="NO"
-hideNewShellButton="YES"
+jssh.hideNewShellButton="YES"
+
+// Enable this to see ping messages going through
+jssh.debug="on"
+
+
+
 ```
 
 The above now means there are no pages that end users can interact with so far as default plugin goes, when the actual site sends something via this plugin, the view (being socketprocess) disables everything besides pause/resume logs and disconnect.
