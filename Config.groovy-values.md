@@ -145,21 +145,12 @@ jssh.hideNewShellButton="NO"
 
 
 /* Customised ping-pong variables
-* Even though websocket timeout is set to not time out
-* within current network it appears to drop tail -f connections 
-* using the following options backend will attempt to keep connection going by sending
-* messages per defined interval to frontend user. 
+*  refer to pingpong wiki page
 */
 //Boolean to enable backend poll
 jssh.enablePong=true
-// In minutes
-jssh.pingRate=2
-
-// In seconds (sleep time) 
-jssh.pingInterval=5000
-
-//message to send as pong - can be '' (nothing)
-jssh.pingMessage="pingpong"
+// In milliseconds 
+jssh.pingRate=50000
 
 
 /* Security - by default off
@@ -167,6 +158,9 @@ jssh.pingMessage="pingpong"
 * end user can not attempt to override these
 */
 jssh.security="enabled"
+
+// Debugging
+jssh.debug="on"
 
 ```	
 
