@@ -182,6 +182,10 @@ jssh.hideNewShellButton="YES"
 // Enable this to see ping messages going through
 jssh.debug="on"
 
+// Enable this if you do not want anything outside of what is set in Config.groovy
+// to be overridable. So if user attempts to trick and send something if sending is not allowed
+// it should not allow them to do so. if a buttons action is disabled they can't override it etc.
+jssh.security="enabled" 
 
 
 ```
