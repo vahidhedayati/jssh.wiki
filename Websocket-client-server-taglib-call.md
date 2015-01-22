@@ -13,6 +13,13 @@ hideSendBlock="NO"
 />
 ```
 
+
+If a preset value is your command you may need to do this:
+```
+userCommand="${script1.encodeAsJavaScript()}"
+```
+
+
 The only variation is really jssh:conn
 
 This calls an entirely new method of socket connections where there is a master socket connection that does the SSH connection and passes SSH results back to the other Websocket connection being your webpage.
