@@ -154,12 +154,13 @@ jssh.pingRate=50000
 
 
 /* Security - by default off
-* if enabled and you have disabled new channels / sessions
-* end user can not attempt to override these
+* Enable this if you do not want anything outside of what is set in Config.groovy
+* to be overridable. So if user attempts to trick and send something if sending is not allowed
+* it should not allow them to do so. if a buttons action is disabled they can't override it etc.
 */
 jssh.security="enabled"
 
-// Debugging
+// Enable this to see ping messages going through
 jssh.debug="on"
 
 ```	
@@ -179,13 +180,7 @@ jssh.hideWhatsRunning="NO"
 jssh.hideDiscoButton="NO"
 jssh.hideNewShellButton="YES"
 
-// Enable this to see ping messages going through
-jssh.debug="on"
 
-// Enable this if you do not want anything outside of what is set in Config.groovy
-// to be overridable. So if user attempts to trick and send something if sending is not allowed
-// it should not allow them to do so. if a buttons action is disabled they can't override it etc.
-jssh.security="enabled" 
 
 
 ```
@@ -193,4 +188,3 @@ jssh.security="enabled"
 The above now means there are no pages that end users can interact with so far as default plugin goes, when the actual site sends something via this plugin, the view (being socketprocess) disables everything besides pause/resume logs and disconnect.
 
 You can tweak the above to meet your criteria...
-
