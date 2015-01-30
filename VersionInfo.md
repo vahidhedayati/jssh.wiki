@@ -1,4 +1,16 @@
 ```
+1.1:           Renamed Services to all start with Jssh to stop any conflicts with enduser App or 
+               my other plugins with similar naming convention..
+               added realUser as a taglib value so in case of multi call - the realUser would be used to 
+               store logs/connections under real username
+
+1.0:           Release of version 1 included working multi ssh connections via new <jssh:conn call
+               Allowing broadcast of SSH commands to a group of servers.
+
+0.29-SNAPSHOT: This was a quick release to push out major changes inline/ready for release 1.
+               Included a variety of new domainClasses to log/store ssh connections/commands
+               New working client/server Websocket connections
+ 
 0.29 :     Entire new ssh connection method involving Client/Server websocket connection model.
            Dumb front end websocket connection that just received messages. Backend Websocket does
            the SSH connection and sends executable commands from frontend directly to ssh and sends 
