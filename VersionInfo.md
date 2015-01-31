@@ -1,4 +1,8 @@
 ```
+1.2:     Issues with connections left open with jssh:conn call in 1.0/1.1 fixed.
+         Ping/Pong fixed and should now work with multi calls.
+         Commands to hosts not connected fixed to not return stack trace.
+
 1.1:           Renamed Services to all start with Jssh to stop any conflicts with enduser App or 
                my other plugins with similar naming convention..
                added realUser as a taglib value so in case of multi call - the realUser would be used to 
