@@ -1,4 +1,9 @@
 ```
+1.3:     tidy up additional work around ui introduced in 1.2 and new functionality to blacklist 
+         certain commands as well as command rewrites i.e. aliases so shutdown becomes uptime. 
+         (per sshuser of each webuser, meaning webuser_a may get different black list for sshuser 
+         admin when compared to webuser_b).
+
 1.2:     Issues with connections left open with jssh:conn call in 1.0/1.1 fixed.
          Ping/Pong fixed and should now work with multi calls.
          Commands to hosts not connected fixed to not return stack trace.
