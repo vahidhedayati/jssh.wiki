@@ -1,4 +1,14 @@
 ```
+1.7:  A variety of issues spotted whilst running in prod. When a user left page using jssh:conn the plugin logged frontend no longer available but kept repeating and keeping connection open. disconnect now sent to backend.
+
+     Using older jssh:socketconnect method under 1.6 and whilst attempting to connect to mutiple ssh connections on one page caused the connections to repeat one of the questions on that page and hence the output was a repeat of one out of how ever many connections. - Rolled back previous end point and in some ways now removes complication of one end point trying to carry out different methodologies of socket connections.
+
+1.6: completion of domainClass concepts - this works with jssh:conn <jssh:loadAdmin  added
+
+1.5: completed admin interface + new connectUser taglib all added, cloning profile features added
+
+1.4: admin interface completed, slick edit/update features added
+
 1.3:     tidy up additional work around ui introduced in 1.2 and new functionality to blacklist 
          certain commands as well as command rewrites i.e. aliases so shutdown becomes uptime. 
          (per sshuser of each webuser, meaning webuser_a may get different black list for sshuser 
