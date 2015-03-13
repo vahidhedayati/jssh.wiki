@@ -1,4 +1,6 @@
 ```
+1.7-SNAPSHOT:  - Left println in a few places whilst testing - removed 
+
 1.7:  A variety of issues spotted whilst running in prod. When a user left page using jssh:conn the plugin logged frontend no longer available but kept repeating and keeping connection open. disconnect now sent to backend.
 
      Using older jssh:socketconnect method under 1.6 and whilst attempting to connect to mutiple ssh connections on one page caused the connections to repeat one of the questions on that page and hence the output was a repeat of one out of how ever many connections. - Rolled back previous end point and in some ways now removes complication of one end point trying to carry out different methodologies of socket connections.
