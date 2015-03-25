@@ -8,13 +8,7 @@ class LogWatcherController extends JsshConfService {
 	def jsshRandService
 
 
-def processAction() {
-		String hostname=params.hostname
-		String rpath=params.rpath
-		String logFile=params.logFile
-		String spath=params.spath
-		String instance=params.instance
-		String atype=params.atype
+def processAction(String hostname, String rpath, String logFile, String spath, String instance, String atype) {
 
 		String path=rpath
 		session.referrer=request.getHeader('referer')
