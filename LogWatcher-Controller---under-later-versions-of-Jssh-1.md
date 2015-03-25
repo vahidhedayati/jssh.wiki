@@ -54,16 +54,18 @@ def processAction() {
 		def hideDiscoButton = config.hideDiscoButton ?: 'NO'
 		def hidePauseControl = config.hidePauseControl ?: 'NO'
 		def hideNewShellButton = config.hideNewShellButton
-	String jobName = jsshRandService.shortRand('job')
+	        String jobName = jsshRandService.shortRand('job')
 
 		boolean frontend = false
 
 		String uri="ws://${wshostname}/${appName}/${APP}/${jobName}"
 
-		render (view: 'tailLog' , model: [frontend: frontend, uri:uri, hideNewShellButton:hideNewShellButton, hideWhatsRunning:hideWhatsRunning,
+		Map model = [frontend: frontend, uri:uri, hideNewShellButton:hideNewShellButton, hideWhatsRunning:hideWhatsRunning,
 			hideDiscoButton:hideDiscoButton,hidePauseControl:hidePauseControl,hideSessionCtrl:hideSessionCtrl,
 			hideConsoleMenu:hideConsoleMenu,hideSendBlock:hideSendBlock,divId:divId, hostname:hostname,
-			userCommand:userCommand,wshostname:wshostname])
+			userCommand:userCommand,wshostname:wshostname]
+		
+		render (view: 'tailLog' , model: model )
 	}
 
 
