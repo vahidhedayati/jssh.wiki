@@ -1,4 +1,12 @@
 ```
+
+1.9 - After watching grails transactions on gr8-eu by Burt I picked up on some of my mistakes and hopefully fixed how this plugin works so far as keeping a cleaner/faster application.  All services that are non transactional cleaned up. All that are in between have @Transaction defined per call. Added EDIT options to servers/groups/users. This now means on jsshUser if you first goto the group and remove the groups(s), you should then be able to remove the jsshUser - which had not been possible pre - 1.9
+
+
+1.8 - SNAPSHOT - missed out a tiny but major issue / fix to backend client looking for frontend - so if frontend webpage is closed the backend attempts to look for frontend for a while if not found it will drop entire connection - relieving backend ssh actual connection.
+
+1.8 - Removed the additional endpoint (introduced in 1.7 a backward step rushed in to allow jssh:socketconnect to work when called multiple times on 1 gsp page. This was fixed by moving ssh configuration information to websocket session.
+
 1.7-SNAPSHOT:  - Left println in a few places whilst testing - removed 
 
 1.7:  A variety of issues spotted whilst running in prod. When a user left page using jssh:conn the plugin logged frontend no longer available but kept repeating and keeping connection open. disconnect now sent to backend.
