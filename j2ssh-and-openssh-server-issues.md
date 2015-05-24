@@ -26,10 +26,15 @@ May 23 22:18:36 HOST polkitd(authority=local): Registered Authentication Agent f
 ```
 
 Now edit /etc/ssh/sshd_config add and restart:
-
+```bash
 KexAlgorithms diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group-exchange-sha1,diffie-hellman-group-exchange-sha256
+```
 
-It should now work.., I have a longer Kex and some Macs, I had originally been experimenting with, might come in handy if above does not work for someone else:
+It should now work.. 
+
+
+I have a longer Kex and some Macs, I had originally been experimenting with, might come in handy if above does not work for someone else:
+
 ```bash
 #KexAlgorithms diffie-hellman-group14-sha1,diffie-hellman-group14-sha224@ssh.com
 #,diffie-hellman-group16-sha384@ssh.com,diffie-hellman-group16-sha512@ssh.com,diffie-hellman-group18-sha512@ssh.com,diffie-hellman-group-exchange-sha1,diffie-hellman-group-exchange-sha256,diffie-hellman-group-exchange-sha224@ssh.com,diffie-hellman-group-exchange-sha384@ssh.com,diffie-hellman-group-exchange-sha512@ssh.com
