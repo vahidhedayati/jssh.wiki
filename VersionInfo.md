@@ -1,5 +1,7 @@
 ```
 
+1.10 - Moved to concurrentHashMaps. centralised connection service. ensured all socket methods properly disconnect from backend. I think new issues with concurrency now exists if user closes window. Made it ready for grails 3.
+
 1.9 - After watching grails transactions on gr8-eu by Burt I picked up on some of my mistakes and hopefully fixed how this plugin works so far as keeping a cleaner/faster application.  All services that are non transactional cleaned up. All that are in between have @Transaction defined per call. Added EDIT options to servers/groups/users. This now means on jsshUser if you first goto the group and remove the groups(s), you should then be able to remove the jsshUser - which had not been possible pre - 1.9
 
 
