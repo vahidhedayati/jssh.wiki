@@ -1,0 +1,1 @@
+3.0.1 - Moved to concurrentHashMaps. centralised connection service. ensured all socket methods properly disconnect from backend. I think new issues with concurrency now exists if user closes window. Made it ready for grails 3.
